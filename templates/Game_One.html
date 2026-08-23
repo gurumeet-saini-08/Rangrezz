@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer</title>
+    <link rel="stylesheet" href="\static\css\Game_One.css">
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <audio id="BGMusic" loop>
+        <source src="/static/audios/Backgroundmusic.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <div class="mainContainer">
+        <div class="phaseHeader display_sb row">
+            <h1 id="phaseTitle" class="display gap1 font1"><img src="/static/images/idea.png" alt="Question Graphic" class="game-img">Introduction to Computers</h1>
+            <div class="gameStatus font1 size1 display row gap1">
+                <span class="display"><img src="/static/images/star.png" alt="Question Graphic" class="game-img">Stars: <b id="stars">0</b></span>
+                <span class="display"><img src="/static/images/scores.png" alt="Question Graphic" class="game-img">Score: <b id="score">0</b></span>
+            </div>
+        </div>
+        <div id="gameArea" class="font2 column gap1"></div>
+        <p id="message" class="font2 size1 marginTop"></p>
+    </div>
+    <script src="\static\js\Game_One.js"></script>
+</body>
+</html>
