@@ -31,7 +31,7 @@ const modules={
             }
         ],
         funFact:"A computer can do many tasks very quickly, but it still needs people to give it instructions!",
-        game:"Game_One.html"
+        game:"Game_One"
     },
 
     "computer-parts":{
@@ -71,7 +71,7 @@ const modules={
             }
         ],
         funFact:"A computer works like a team because each part has its own important job!",
-        game:"Game_two.html"
+        game:"Game_two"
     }
 };
 

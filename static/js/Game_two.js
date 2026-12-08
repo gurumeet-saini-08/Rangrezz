@@ -11,9 +11,9 @@ const message = document.getElementById("message");
 const scoreDisplay = document.getElementById("score");
 const starsDisplay = document.getElementById("stars");
 
-const CorrectSound = new Audio('/static/audios/Victory_two.wav');
-const IncorrectSound = new Audio('/static/audios/lose.mp3');
-const finishGameSound=new Audio('/static/audios/finish.mp3');
+const CorrectSound = new Audio('/audios/Victory_two.wav');
+const IncorrectSound = new Audio('/audios/lose.mp3');
+const finishGameSound=new Audio('/audios/finish.mp3');
 
 function playcorrectsound(){
     CorrectSound.play();
@@ -49,27 +49,27 @@ function showGame(){
     const objects=[
         {
             name:"monitor",
-            image:"/static/images/monitor.png",
+            image:"/images/monitor.png",
         },
         {
             name:"cpu",
-            image:"/static/images/cpu.png",
+            image:"/images/cpu.png",
         },
         {
             name:"keyboard",
-            image:"/static/images/keyboard.png",
+            image:"/images/keyboard.png",
         },
         {
             name:"mouse",
-            image:"/static/images/mouse.png",
+            image:"/images/mouse.png",
         },
         {
             name:"speakers",
-            image:"/static/images/speakers.png",
+            image:"/images/speakers.png",
         },
         {
             name:"printer",
-            image:"/static/images/printer.png",
+            image:"/images/printer.png",
         }
     ];
 
@@ -168,10 +168,10 @@ function finishGame() {
     gameArea.innerHTML = `
         <div class="result column gap0">
             <h1>🎉 Game Completed!</h1>
-            <h2 class="display_normal gap1"><img src="/static/images/star.png" alt="Question Graphic" class="game-img">Stars: ${stars}</h2>
-            <h2 class="display_normal gap1"><img src="/static/images/scores.png" alt="Question Graphic" class="game-img">Score: ${score}/60</h2>
+            <h2 class="display_normal gap1"><img src="/images/star.png" alt="Question Graphic" class="game-img">Stars: ${stars}</h2>
+            <h2 class="display_normal gap1"><img src="/images/scores.png" alt="Question Graphic" class="game-img">Score: ${score}/60</h2>
             <p class="size2">You completed the Game</p>
-            <button onclick="window.location.href = 'dashboard.html';" class="button font2">Back</button>
+            <button onclick="window.location.href = '/dashboard';" class="button font2">Back</button>
         </div>
     `;
     playfinishsound();
@@ -179,11 +179,11 @@ function finishGame() {
     saveGameResult();
 }
 
-function saveGameResult() {
+async function saveGameResult() {
     const gameResult = {
         gameName: "Basic Parts Of Computers",
-        score: score,
-        stars: stars,
+        score: Number(score),
+        stars: Number(stars),
         completed: true
     };
 
@@ -192,7 +192,25 @@ function saveGameResult() {
         JSON.stringify(gameResult)
     );
 
-    console.log("Game result saved:",
-        gameResult
-    );
+    try {
+        const response = await fetch("/api/game-results", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "same-origin",
+            body: JSON.stringify(gameResult)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Failed to save game result.");
+        }
+
+        console.log("Game result saved to MongoDB:", data);
+    } catch (error) {
+        console.error("Error saving game result:", error.message);
+        message.innerText = "Game completed, but the result could not be saved to the database.";
+    }
 }

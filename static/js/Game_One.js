@@ -13,14 +13,14 @@ const scoreDisplay = document.getElementById("score");
 const starsDisplay = document.getElementById("stars");
 const phaseTitle = document.getElementById("phaseTitle");
 
-const CorrectSound = new Audio('/static/audios/Victory.wav');
-const IncorrectSound = new Audio('/static/audios/lose.mp3');
+const CorrectSound = new Audio('/audios/Victory.wav');
+const IncorrectSound = new Audio('/audios/lose.mp3');
 
-function playcorrectsound(){
+function playcorrectsound() {
     CorrectSound.play();
 }
 
-function playincorrectsound(){
+function playincorrectsound() {
     IncorrectSound.play();
 }
 
@@ -33,37 +33,37 @@ function backgroundsound() {
 }
 
 function stopMusic() {
-  bgMusic.pause();
+    bgMusic.pause();
 }
 
 const phase1Questions = [
     {
         question: "A tree is a ______ thing.",
-        image:"/static/images/tree.png",
+        image: "/images/tree.png",
         options: ["Natural", "Man-made"],
         answer: "Natural"
     },
     {
         question: "A chair is a ______ thing.",
-        image:"/static/images/chair.png",
+        image: "/images/chair.png",
         options: ["Natural", "Man-made"],
         answer: "Man-made"
     },
     {
         question: "A mountain is a ______ thing.",
-        image:"/static/images/mountain.png",
+        image: "/images/mountain.png",
         options: ["Natural", "Man-made"],
         answer: "Natural"
     },
     {
         question: "A car is a ______ thing.",
-        image:"/static/images/car.png",
+        image: "/images/car.png",
         options: ["Natural", "Man-made"],
         answer: "Man-made"
     },
     {
         question: "The Sun is a ______ thing.",
-        image:"/static/images/sun.png",
+        image: "/images/sun.png",
         options: ["Natural", "Man-made"],
         answer: "Natural"
     }
@@ -72,13 +72,13 @@ const phase1Questions = [
 const phase3Questions = [
     {
         question: "Is a Desktop Computer kept at one place?",
-        image:"/static/images/monitor.png",
+        image: "/images/monitor.png",
         options: ["Yes", "No"],
         answer: "Yes"
     },
     {
         question: "Can we take laptop with us?",
-        image:"/static/images/laptop.png",
+        image: "/images/laptop.png",
         options: ["Yes", "No"],
         answer: "Yes"
     }
@@ -87,25 +87,25 @@ const phase3Questions = [
 const phase4Questions = [
     {
         question: "Can a computer calculate numbers?",
-        image:"/static/images/calculate.png",
+        image: "/images/calculate.png",
         options: ["Yes", "No"],
         answer: "Yes"
     },
     {
         question: "Can a computer feel happy?",
-        image:"/static/images/happy.png",
+        image: "/images/happy.png",
         options: ["Yes", "No"],
         answer: "No"
     },
     {
         question: "Can a computer store pictures?",
-        image:"/static/images/pictures.png",
+        image: "/images/pictures.png",
         options: ["Yes", "No"],
         answer: "Yes"
     },
     {
         question: "Can a computer eat food?",
-        image:"/static/images/food.png",
+        image: "/images/food.png",
         options: ["Yes", "No"],
         answer: "No"
     }
@@ -113,7 +113,7 @@ const phase4Questions = [
 
 window.onload = startGame;
 
-function startGame(){
+function startGame() {
     backgroundsound();
     startPhase1();
 }
@@ -208,17 +208,17 @@ function showPhase2() {
     const objects = [
         {
             name: "Computer",
-            image:"/static/images/monitor.png",
+            image: "/images/monitor.png",
             isMachine: true
         },
         {
             name: "Chair",
-            image:"/static/images/chair.png",
+            image: "/images/chair.png",
             isMachine: false
         },
         {
             name: "Washing Machine",
-            image:"/static/images/washing_machine.png",
+            image: "/images/washing_machine.png",
             isMachine: true
         }
     ];
@@ -255,7 +255,7 @@ function setupDragAndDrop() {
     const baskets = document.querySelectorAll(".basket");
 
     objects.forEach(object => {
-        object.addEventListener("dragstart", function(event) {
+        object.addEventListener("dragstart", function (event) {
             event.dataTransfer.setData(
                 "objectId",
                 object.id
@@ -264,18 +264,18 @@ function setupDragAndDrop() {
     });
 
     baskets.forEach(basket => {
-        basket.addEventListener("dragover", function(event) {
+        basket.addEventListener("dragover", function (event) {
             event.preventDefault();
         });
 
-        basket.addEventListener("drop", function(event) {
+        basket.addEventListener("drop", function (event) {
             event.preventDefault();
 
-            const objectId =event.dataTransfer.getData("objectId");
+            const objectId = event.dataTransfer.getData("objectId");
 
-            const object =document.getElementById(objectId);
+            const object = document.getElementById(objectId);
 
-            const correctAnswer =object.dataset.machine === basket.dataset.machine;
+            const correctAnswer = object.dataset.machine === basket.dataset.machine;
 
             if (correctAnswer) {
                 phaseCorrect++;
@@ -283,14 +283,14 @@ function setupDragAndDrop() {
                 scoreDisplay.innerText = score;
                 object.remove();
                 playcorrectsound();
-                message.innerText ="🎉 Correct! +10 points";
+                message.innerText = "🎉 Correct! +10 points";
 
                 if (document.querySelectorAll(".object").length === 0) {
                     setTimeout(finishPhase2, 1200);
                 }
             } else {
                 playincorrectsound();
-                message.innerText ="❌ Try another basket.";
+                message.innerText = "❌ Try another basket.";
             }
         });
     });
@@ -330,7 +330,7 @@ function showPhase3Question() {
         return;
     }
 
-    const questionData =phase3Questions[phaseQuestion];
+    const questionData = phase3Questions[phaseQuestion];
 
     gameArea.innerHTML = `
         <div class="question-box column gap1">
@@ -356,10 +356,10 @@ function checkPhase3Answer(selectedAnswer) {
         score += 10;
         scoreDisplay.innerText = score;
         playcorrectsound();
-        message.innerText ="🎉 Correct! +10 points";
+        message.innerText = "🎉 Correct! +10 points";
     } else {
         playincorrectsound();
-        message.innerText ="❌ Incorrect!";
+        message.innerText = "❌ Incorrect!";
     }
 
     phaseQuestion++;
@@ -387,7 +387,7 @@ function startPhase4() {
     phaseCorrect = 0;
     phaseQuestion = 0;
 
-    phaseTitle.innerText ="What Can a Computer Do?";
+    phaseTitle.innerText = "What Can a Computer Do?";
 
     showPhase4Question();
 }
@@ -416,17 +416,17 @@ function showPhase4Question() {
 }
 
 function checkPhase4Answer(selectedAnswer) {
-    const questionData =phase4Questions[phaseQuestion];
+    const questionData = phase4Questions[phaseQuestion];
 
     if (selectedAnswer === questionData.answer) {
         phaseCorrect++;
         score += 10;
         scoreDisplay.innerText = score;
         playcorrectsound();
-        message.innerText ="🎉 Correct! +10 points";
+        message.innerText = "🎉 Correct! +10 points";
     } else {
         playincorrectsound();
-        message.innerText ="❌ Incorrect!";
+        message.innerText = "❌ Incorrect!";
     }
 
     phaseQuestion++;
@@ -449,10 +449,10 @@ function finishGame() {
     gameArea.innerHTML = `
         <div class="result column gap0">
             <h1>🎉 Game Completed!</h1>
-            <h2 class="display_normal gap1"><img src="/static/images/star.png" alt="Question Graphic" class="game-img">Stars: ${stars}</h2>
-            <h2 class="display_normal gap1"><img src="/static/images/scores.png" alt="Question Graphic" class="game-img">Score: ${score}/120</h2>
+            <h2 class="display_normal gap1"><img src="/images/star.png" alt="Question Graphic" class="game-img">Stars: ${stars}</h2>
+            <h2 class="display_normal gap1"><img src="/images/scores.png" alt="Question Graphic" class="game-img">Score: ${score}/120</h2>
             <p class="size2">You completed all 12 questions!</p>
-            <button onclick="window.location.href = 'dashboard.html';" class="button font2">Back</button>
+            <button onclick="window.location.href = '/dashboard';" class="button font2">Back</button>
         </div>
     `;
     playcorrectsound();
@@ -461,23 +461,42 @@ function finishGame() {
     saveGameResult();
 }
 
-function saveGameResult() {
+async function saveGameResult() {
     const gameResult = {
         gameName: "Introduction to Computers",
-        score: score,
-        stars: stars,
-        totalQuestions: 12,
+        score: Number(score),
+        stars: Number(stars),
         completed: true
     };
-
     localStorage.setItem(
         "introductionComputerResult",
-        JSON.stringify(gameResult)
+        JSON.stringify({
+            ...gameResult,
+            totalQuestions: 12
+        })
     );
 
-    console.log("Game result saved:",
-        gameResult
-    );
+    try {
+        const response = await fetch("/api/game-results", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "same-origin",
+            body: JSON.stringify(gameResult)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Failed to save game result.");
+        }
+
+        console.log("Game result saved to MongoDB:", data);
+    } catch (error) {
+        console.error("Error saving game result to MongoDB:", error.message);
+        message.innerText = "Game completed, but the result could not be saved to the database.";
+    }
 }
 
 function shuffleArray(array) {
@@ -490,6 +509,6 @@ function shuffleArray(array) {
             Math.floor(Math.random() * (i + 1));
 
         [array[i], array[j]] =
-        [array[j], array[i]];
+            [array[j], array[i]];
     }
 }

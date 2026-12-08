@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rangrezz Dashboard</title>
-    <link rel="stylesheet" href="\static\css\dashboard.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Oswald:wght@400;500;600&display=swap"
         rel="stylesheet">
 </head>
@@ -14,16 +14,31 @@
 
     <header class="dashboardNav">
         <div class="display gap1">
-            <img src="/static/images/goldbars.png" class="image" alt="Rangrezz">
+            <img src="/images/goldbars.png" class="image" alt="Rangrezz">
             <h1 class="font1">Rangrezz</h1>
         </div>
+        <button type="button" id="logoutBtn" class="logoutButton font2"> Logout ↗ </button>
     </header>
 
     <main class="dashboardContainer">
+
+        <section class="profileSection">
+            <div class="profileImageContainer">
+                <img id="profileImage" src="/images/default-avatar.png" alt="Student profile image">
+            </div>
+            <div class="profileDetails">
+                <h2 class="font1">My Profile</h2>
+                <p class="font2">Personalize your Rangrezz learning space!</p>
+                <input type="file" id="profileImageInput" accept="image/jpeg,image/png,image/webp" hidden>
+                <button type="button" id="uploadProfileBtn" class="font2">Upload Profile Image</button>
+                <p id="profileMessage" class="font2" aria-live="polite"></p>
+            </div>
+        </section>
+
         <section class="subjectSection">
             <div class="subjectHeading display_sb">
                 <div class="display gap1">
-                    <img src="/static/images/collage.png" class="topicImage">
+                    <img src="/images/collage.png" class="topicImage">
                     <div>
                         <h2 class="font1">Basic Computer Knowledge</h2>
                         <p class="font2">Learn computers by exploring, playing and solving challenges!</p>
@@ -33,7 +48,7 @@
 
             <div class="topicGrid">
                 <a href="modules.html?topic=introduction" class="topicCard">
-                    <img src="/static/images/home.png" class="topicImage">
+                    <img src="/images/home.png" class="topicImage">
                     <div>
                         <h3 class="font1">Introduction to Computer</h3>
                         <p class="font2">Discover computers, machines and what computers can do.</p>
@@ -41,7 +56,7 @@
                     <span class="topicButton font1">START →</span>
                 </a>
                 <a href="modules.html?topic=computer-parts" class="topicCard">
-                    <img src="/static/images/parts.png" class="topicImage">
+                    <img src="/images/parts.png" class="topicImage">
                     <div>
                         <h3 class="font1">Basic Parts of Computer</h3>
                         <p class="font2">Meet the important parts of a computer and learn their uses.</p>
@@ -49,7 +64,7 @@
                     <span class="topicButton font1">START →</span>
                 </a>
                 <a href="#" class="topicCard locked">
-                    <img src="/static/images/coming.png" class="topicImage">
+                    <img src="/images/coming.png" class="topicImage">
                     <div>
                         <p class="font2">More Topics Coming Soon</p>
                     </div>
@@ -60,7 +75,7 @@
         <section class="subjectSection">
             <div class="subjectHeading display_sb">
                 <div class="display gap1">
-                    <img src="/static/images/nature.png" class="topicImage">
+                    <img src="/images/nature.png" class="topicImage">
                     <div>
                         <h2 class="font1">Environmental Science</h2>
                         <p class="font2">Explore nature and learn how to care for our planet!</p>
@@ -69,7 +84,7 @@
             </div>
             <div class="topicGrid">
                 <a href="#" class="topicCard locked">
-                    <img src="/static/images/coming.png" class="topicImage">
+                    <img src="/images/coming.png" class="topicImage">
                     <div>
                         <p class="font2">More Topics Coming Soon</p>
                     </div>
@@ -78,7 +93,7 @@
         </section>
 
         <section class="comingSoon">
-            <img src="/static/images/congratulation.png" class="topicImage">
+            <img src="/images/congratulation.png" class="topicImage">
             <div>
                 <h2 class="font1">More Adventures Are Coming!</h2>
                 <p class="font2 size1">More subjects, classes, games and exciting learning activities will be added
@@ -89,6 +104,7 @@
     </main>
 
     <footer class="dashboardFooter"></footer>
+    <script src="/js/dashboard.js"></script>
 
 </body>
 
