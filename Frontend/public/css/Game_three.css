@@ -1,0 +1,485 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html,
+body {
+    background:
+        radial-gradient(circle at 2% 60%, white 4px, transparent 4px),
+        radial-gradient(circle at 40% 6%, white 4px, transparent 4px),
+        radial-gradient(circle at 5% 10%, white 5px, transparent 4px),
+        radial-gradient(circle at 12% 40%, white 4px, transparent 4px),
+        radial-gradient(circle at 18% 75%, white 3px, transparent 4px),
+        radial-gradient(circle at 25% 20%, white 5px, transparent 4px),
+        radial-gradient(circle at 30% 60%, white 4px, transparent 4px),
+        radial-gradient(circle at 35% 35%, white 3px, transparent 4px),
+        radial-gradient(circle at 42% 80%, white 5px, transparent 4px),
+        radial-gradient(circle at 48% 15%, white 4px, transparent 4px),
+        radial-gradient(circle at 52% 50%, white 3px, transparent 4px),
+        radial-gradient(circle at 58% 70%, white 5px, transparent 4px),
+        radial-gradient(circle at 62% 25%, white 4px, transparent 4px),
+        radial-gradient(circle at 10% 95%, white 5px, transparent 4px),
+        radial-gradient(circle at 30% 90%, white 5px, transparent 4px),
+        radial-gradient(circle at 50% 92%, white 4px, transparent 4px),
+        radial-gradient(circle at 60% 94%, white 3px, transparent 4px),
+        radial-gradient(circle at 90% 96%, white 5px, transparent 4px),
+        radial-gradient(circle at 65% 45%, white 3px, transparent 4px),
+        radial-gradient(circle at 70% 10%, white 5px, transparent 4px),
+        radial-gradient(circle at 75% 35%, white 4px, transparent 4px),
+        radial-gradient(circle at 78% 80%, white 3px, transparent 4px),
+        radial-gradient(circle at 82% 60%, white 5px, transparent 4px),
+        radial-gradient(circle at 85% 20%, white 4px, transparent 4px),
+        radial-gradient(circle at 90% 40%, white 3px, transparent 4px),
+        radial-gradient(circle at 93% 70%, white 5px, transparent 4px),
+        radial-gradient(circle at 97% 15%, white 5px, transparent 4px),
+        radial-gradient(#43c928);
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 10px;
+}
+
+.display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.display_sb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.display_normal {
+    display: flex;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.gap0 {
+    gap: 0.5rem;
+}
+
+.gap1 {
+    gap: 1rem;
+}
+
+.gap2 {
+    gap: 1.5rem;
+}
+
+.marginTop {
+    margin-top: 1rem;
+}
+
+.font1 {
+    font-family: "Luckiest Guy", cursive;
+    font-weight: 100;
+    font-style: normal;
+}
+
+.font2 {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 450;
+    font-style: normal;
+}
+
+.size1 {
+    font-size: 1.25rem;
+}
+
+.size2 {
+    font-size: 1.75rem;
+}
+
+.mainContainer {
+    height: auto;
+    width: 100%;
+    max-width: 920px;
+    background-color: rgba(255, 255, 255, 0.6);
+    padding: 20px;
+    border: 3px solid white;
+    border-radius: 20px;
+    box-shadow: 0 0 10px 10px rgba(255, 255, 255, 0.6);
+}
+
+.heading-img {
+    height: 4rem;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+.game-img {
+    height: 2.5rem;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+.question-img {
+    width: 100%;
+    max-width: 5rem;
+    height: auto;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+.button {
+    height: auto;
+    width: fit-content;
+    background-color: orange;
+    padding: 10px 15px;
+    font-size: 1.25rem;
+    border: 3px solid white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px 10px rgba(255, 255, 255, 0.3);
+}
+
+.button:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .mainContainer {
+        padding: 15px;
+    }
+
+    .headingSection {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #phaseTitle {
+        font-size: 1.25rem;
+    }
+
+    .size1 {
+        font-size: 1rem;
+    }
+
+    .game-img {
+        height: 2rem;
+    }
+
+    .gap2 {
+        gap: 0.75rem;
+    }
+}
+
+#gameArea {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.matchGame {
+    position: relative;
+    width: 100%;
+    padding: 25px;
+    background: rgba(255, 255, 255, .55);
+    border: 5px solid white;
+    border-radius: 25px;
+}
+
+.partRow,
+.explanationRow {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(85px, 1fr));
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.explanationRow {
+    margin-top: 100px;
+}
+
+.plantCard {
+    min-height: 100px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 5px solid white;
+    border-radius: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, .15);
+}
+
+.plantCard:hover {
+    transform: translateY(-6px);
+}
+
+.partCard img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.partCard h3 {
+    font-size: 20px;
+}
+
+.explanationCard {
+    min-height: 120px;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.plantCard.selected {
+    border-color: #ffd000;
+    transform: translateY(-6px) scale(1.03);
+}
+
+.plantCard.matched {
+    border-color: #22a447;
+}
+
+.plantCard.wrong {
+    border-color: #e63946;
+    animation: wrong .4s;
+}
+
+.connectionLines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.matchLine {
+    stroke: #22a447;
+    stroke-width: 5;
+    stroke-dasharray: 10;
+    animation: drawLine .6s linear forwards;
+}
+
+.message {
+    min-height: 30px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@keyframes drawLine {
+    from {
+        stroke-dashoffset: 100;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes wrong {
+    25% {
+        transform: translateX(-6px)
+    }
+
+    50% {
+        transform: translateX(6px)
+    }
+
+    75% {
+        transform: translateX(-4px)
+    }
+
+    100% {
+        transform: translateX(0)
+    }
+}
+
+@media(max-width:1000px) {
+
+    .partRow,
+    .explanationRow {
+        grid-template-columns: repeat(6, minmax(75px, 1fr));
+        gap: 8px;
+    }
+
+    .plantCard {
+        min-height: 95px;
+        padding: 7px;
+    }
+
+    .partCard img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .partCard h3 {
+        font-size: 17px;
+    }
+
+    .explanationCard {
+        min-height: 110px;
+        font-size: 15px;
+    }
+}
+
+@media(max-width:700px) {
+    body {
+        padding: 10px;
+    }
+
+    .phaseHeader {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .phaseHeader h1 {
+        justify-content: center;
+    }
+
+    .gameStatus {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    #gameArea {
+        margin: 20px auto;
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .matchGame {
+        min-width: 620px;
+        padding: 12px;
+    }
+
+    .partRow,
+    .explanationRow {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+    }
+
+    .explanationRow {
+        margin-top: 40px;
+    }
+
+    .plantCard {
+        min-height: 100px;
+        padding: 7px;
+        border-width: 4px;
+    }
+
+    .partCard img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .partCard h3 {
+        font-size: 16px;
+    }
+
+    .explanationCard {
+        min-height: 105px;
+        font-size: 14px;
+    }
+}
+
+@media(max-width:500px) {
+    .matchGame {
+        min-width: 600px;
+    }
+
+    .partRow,
+    .explanationRow {
+        grid-template-columns: repeat(6, minmax(85px, 1fr));
+    }
+
+    .plantCard {
+        min-height: 95px;
+    }
+
+    .partCard img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .partCard h3 {
+        font-size: 15px;
+    }
+
+    .explanationCard {
+        min-height: 100px;
+        font-size: 13px;
+    }
+}
+
+@media(max-width:380px) {
+    .matchGame {
+        min-width: 580px;
+    }
+
+    .phaseHeader h1 {
+        font-size: 25px;
+    }
+
+    .gameStatus {
+        font-size: 16px;
+    }
+}
+
+@media(max-height:500px) and (orientation:landscape) {
+    .matchGame {
+        min-width: 700px;
+    }
+
+    .partRow,
+    .explanationRow {
+        gap: 8px;
+    }
+
+    .plantCard {
+        min-height: 85px;
+        padding: 6px;
+    }
+
+    .partCard img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .partCard h3 {
+        font-size: 15px;
+    }
+
+    .explanationCard {
+        min-height: 90px;
+        font-size: 13px;
+    }
+
+    .explanationRow {
+        margin-top: 35px;
+    }
+}

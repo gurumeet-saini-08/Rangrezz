@@ -1,0 +1,289 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+html, body {
+    background:
+        radial-gradient(circle at 2% 60%, white 4px, transparent 4px),
+        radial-gradient(circle at 40% 6%, white 4px, transparent 4px),
+        radial-gradient(circle at 5% 10%, white 5px, transparent 4px),
+        radial-gradient(circle at 12% 40%, white 4px, transparent 4px),
+        radial-gradient(circle at 18% 75%, white 3px, transparent 4px),
+        radial-gradient(circle at 25% 20%, white 5px, transparent 4px),
+        radial-gradient(circle at 30% 60%, white 4px, transparent 4px),
+        radial-gradient(circle at 35% 35%, white 3px, transparent 4px),
+        radial-gradient(circle at 42% 80%, white 5px, transparent 4px),
+        radial-gradient(circle at 48% 15%, white 4px, transparent 4px),
+        radial-gradient(circle at 52% 50%, white 3px, transparent 4px),
+        radial-gradient(circle at 58% 70%, white 5px, transparent 4px),
+        radial-gradient(circle at 62% 25%, white 4px, transparent 4px),
+        radial-gradient(circle at 10% 95%, white 5px, transparent 4px),
+        radial-gradient(circle at 30% 90%, white 5px, transparent 4px),
+        radial-gradient(circle at 50% 92%, white 4px, transparent 4px),
+        radial-gradient(circle at 60% 94%, white 3px, transparent 4px),
+        radial-gradient(circle at 90% 96%, white 5px, transparent 4px),
+        radial-gradient(circle at 65% 45%, white 3px, transparent 4px),
+        radial-gradient(circle at 70% 10%, white 5px, transparent 4px),
+        radial-gradient(circle at 75% 35%, white 4px, transparent 4px),
+        radial-gradient(circle at 78% 80%, white 3px, transparent 4px),
+        radial-gradient(circle at 82% 60%, white 5px, transparent 4px),
+        radial-gradient(circle at 85% 20%, white 4px, transparent 4px),
+        radial-gradient(circle at 90% 40%, white 3px, transparent 4px),
+        radial-gradient(circle at 93% 70%, white 5px, transparent 4px),
+        radial-gradient(circle at 97% 15%, white 5px, transparent 4px),
+        radial-gradient(#ff4520);
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    scroll-behavior: smooth;
+}
+.display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.display_sb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.display_normal{
+    display: flex;
+}
+.column {
+    display: flex;
+    flex-direction: column;
+}
+.row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap; 
+}
+.gap0 {
+    gap: 0.3rem;
+}
+.gap1 {
+    gap: 1rem;
+}
+.gap2 {
+    gap: 1.5rem;
+}
+.marginTop {
+    margin-top: 1rem;
+}
+
+.font1 {
+    font-family: "Luckiest Guy", cursive;
+    font-weight: 100;
+    font-style: normal;
+}
+.font2 {
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 450;
+    font-style: normal;
+}
+.size1 {
+    font-size: 1.25rem;
+}
+.size2 {
+    font-size: 1.75rem;
+}
+
+.authCard {
+    width: 100%;
+    max-width: 500px;
+    background: rgb(255, 208, 0);
+    padding: 10px 20px 10px 20px;
+    border: 2px solid white;
+    border-radius: 20px;
+    box-shadow: 0 15px 65px rgba(255, 255, 255);
+}
+
+.brand {
+    text-align: center;
+}
+
+.brand h1 {
+    font-size: clamp(2.2rem, 6vw, 2.6rem);
+    color: #ff4520;
+}
+
+.brand p {
+    font-size: 0.95rem;
+}
+
+.formHeading {
+    text-align: center;
+}
+
+.formHeading h2 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    color: #ff4520;
+}
+
+.formHeading p {
+    font-size: 0.95rem;
+}
+
+#loginForm,
+#registerForm{
+    background-color: rgb(255, 255, 255, 0.6);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 1.25rem;
+}
+
+.form-group input {
+    height: 2.3rem;
+    width: 100%;
+    padding: 13px 14px;
+    border: 2px solid white;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group select {
+    width: 14rem;
+    padding: 13px 14px;
+    border: 2px solid white;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2e9d58;
+}
+
+.form-group input.error,
+.form-group select.error {
+    border-color: #ff4520;
+}
+
+.form-group input.success,
+.form-group select.success {
+    border-color: #2e9d58;
+}
+
+.form-group small {
+    display: block;
+    min-height: 18px;
+    margin-top: 5px;
+    color: #ff4520;
+    font-size: 0.82rem;
+    font-family: "Oswald", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 450;
+    font-style: normal;
+}
+
+.authButton {
+    height: 2.3rem;
+    width: 14rem;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    background: #ff4520;
+    color: white;
+    font-size: 1.24rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.authButton:hover {
+    color:#ff4520;
+    background: white;
+}
+
+.authButton:active {
+    transform: scale(0.98);
+}
+
+.switchPage {
+    text-align: center;
+}
+
+.switchPage p {
+    font-size: 0.95rem;
+}
+
+.switchPage a {
+    color: #ff4520;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.switchPage a:hover {
+    text-decoration: underline;
+}
+
+.success-message {
+    text-align: center;
+    margin-top: 15px;
+    color: #2e9d58;
+    font-size: 0.9rem;
+}
+
+.message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+
+    .auth-page {
+        padding: 20px 12px;
+    }
+
+    .auth-card {
+        padding: 28px 20px;
+        border-radius: 16px;
+    }
+
+    .brand {
+        margin-bottom: 25px;
+    }
+
+    .form-heading {
+        margin-bottom: 22px;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 12px;
+    }
+
+    .auth-button {
+        padding: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .auth-card {
+        padding: 25px 16px;
+    }
+
+    .form-heading h2 {
+        font-size: 1.4rem;
+    }
+
+    .form-heading p {
+        font-size: 0.85rem;
+    }
+}
